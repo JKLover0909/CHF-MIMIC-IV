@@ -11,3 +11,12 @@ Thumbs.db
 catboost_info/
 nohup.out
 logout.txt
+# Dữ liệu mức bệnh nhân dẫn xuất từ MIMIC-IV: điều khoản PhysioNet (DUA) không cho
+# phân phối lại, nên không commit. Tự tạo lại theo DATA.md.
+final_data_first.csv
+data_10_*.csv
+data_20*.csv
+data_80*.csv
+cluster_*.csv
+filtered_cluster_*.csv
+data/*.csv
