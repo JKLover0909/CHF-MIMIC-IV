@@ -10,13 +10,13 @@ CHF-MIMIC-IV là bài tập lớn môn Data Mining: dự đoán nguy cơ tử vo
 - `Infer_GUI.py` (Tkinter) và `web_app.py` (Flask) — giao diện chạy suy luận trên file CSV mẫu.
 - `catboost_model_cluster_*.cbm`, `top_features_cluster_*.csv` — 2 mô hình CatBoost và danh sách đặc trưng của từng cụm (được giữ trong repo).
 - `DATA.md` — cách tự tạo lại dữ liệu. Các CSV mức bệnh nhân (`final_data_first.csv`, `data_10_*.csv`, `data_80_imputed_no_id.csv`, `cluster_*.csv`, `data/*.csv`) **đã gỡ khỏi repo (2026-12)** và bị `.gitignore` chặn; `retrain.py`, `Infer.py`, `web_app.py` cần các file này nên phải tạo lại trước khi chạy.
-- `.github/workflows/retrain_model.yaml` — khi push vào `data/**`, CI chạy `retrain.py` và tự commit lại log + model (dùng secret `GH_TOKEN`, git user JKLover0909).
+- `.github/workflows/retrain_model.yaml` — CI "Check scripts": chạy khi bấm tay hoặc khi đổi `*.py`/`requirements.txt`; chỉ cài dependency và `py_compile` các script, KHÔNG huấn luyện lại, không commit, không cần secret (từ 2026-12, vì dữ liệu đã gỡ khỏi repo). Secret `GH_TOKEN` cũ không còn dùng.
 
 ## Môi trường
-Python 3.8+ (CI dùng 3.8): `pandas numpy scikit-learn catboost flask` (xem `requirements.txt`). Các script đang trỏ đường dẫn dạng `BTL_Mining/...`, tức chạy từ thư mục cha của thư mục repo (đổi tên/clone thành `BTL_Mining`) — cần chỉnh nếu muốn chạy từ gốc repo.
+Python 3.8+ (CI dùng 3.10): `pandas numpy scikit-learn catboost flask` (xem `requirements.txt`). Các script đang trỏ đường dẫn dạng `BTL_Mining/...`, tức chạy từ thư mục cha của thư mục repo (đổi tên/clone thành `BTL_Mining`) — cần chỉnh nếu muốn chạy từ gốc repo.
 
 ## Quy tắc khi làm việc
 - **Dữ liệu y tế:** mọi CSV mức bệnh nhân dẫn xuất từ MIMIC-IV (kể cả bản đã bỏ cột `ID`) thuộc điều khoản PhysioNet (Data Use Agreement), không được phân phối lại. KHÔNG commit lại các file đó vào repo public; giữ chúng ở máy local (đã có trong `.gitignore`). Các file này vẫn còn trong lịch sử git cũ.
-- Không sửa `*.cbm`, `retrain_log.txt` bằng tay — do CI sinh ra khi push `data/**`.
+- `*.cbm` và `retrain_log.txt` do `retrain.py` sinh ra; huấn luyện lại ở máy local (cần dữ liệu tạo theo `DATA.md`) rồi mới commit, không sửa tay.
 - Không commit `nohup.out`, `logout.txt`, `catboost_info/` (đã có trong `.gitignore`), cũng như token/khóa.
 - Mô hình chỉ phục vụ học tập, không phải công cụ chẩn đoán lâm sàng; kết quả hiện có recall thấp ở lớp dương (xem `retrain_log.txt`/notebook).
